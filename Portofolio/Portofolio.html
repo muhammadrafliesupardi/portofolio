@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Raflie Supardi — Portofolio</title>
+<meta name="description" content="Portofolio Muhammad Raflie Supardi — Mahasiswa Sistem Informasi & Web Developer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #ffffff;
+    --bg-soft:   #f5f7fa;
+    --ink:       #16233a;
+    --navy:      #1f3a5f;
+    --navy-deep: #12203a;
+    --dark:      #14171c;
+    --gold:      #c69a5c;
+    --line:      #e3e7ee;
+    --muted:     #5c6b80;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.7;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{list-style:none;}
+
+  /* ---------------- NAVBAR ---------------- */
+  .navbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 6vw;
+    background:var(--dark);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .navbar .logo{
+    font-family:var(--font-display);font-weight:700;color:#fff;font-size:1.15rem;
+  }
+  .navbar .logo span{color:var(--gold);}
+  .navlinks{display:flex;gap:34px;}
+  .navlinks a{
+    font-size:.88rem;color:#c7ced9;font-weight:500;
+    padding:4px 0;border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  .navlinks a:hover,.navlinks a.active{color:#fff;border-color:var(--gold);}
+  .navtoggle{
+    display:none;background:none;border:none;color:#fff;font-size:1.6rem;
+    cursor:pointer;line-height:1;padding:4px 8px;
+  }
+  @media (max-width:760px){
+    .navlinks{
+      display:none;
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:var(--dark);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding:10px 6vw 18px;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks li{width:100%;}
+    .navlinks a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;
+    background:var(--dark);
+    color:#fff;
+    display:grid;grid-template-columns:1.1fr .9fr;align-items:center;
+    gap:40px;
+    padding:80px 6vw 100px;
+    min-height:88vh;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:0;right:0;
+    width:65%;height:100%;
+    background:radial-gradient(ellipse 68% 75% at 65% 55%, rgba(255,255,255,.18) 0%, rgba(255,255,255,.07) 48%, transparent 78%);
+    pointer-events:none;
+  }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr;padding:60px 7vw 70px;} }
+
+  .hero .hi{
+    font-size:.95rem;color:var(--gold);font-weight:600;margin-bottom:18px;
+    letter-spacing:.02em;
+  }
+  .hero h1{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.08;
+    text-transform:uppercase;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p{
+    color:#aab4c2;max-width:520px;margin-top:24px;font-size:1.02rem;
+  }
+
+  .hero-photo{
+    position:relative;
+    align-self:end;
+    width:100%;
+    margin:0 -6vw -100px 0;
+    overflow:hidden;
+    /* Soft light glow behind the subject, fading out smoothly to the
+       page's dark background — sits BEHIND the transparent-background photo. */
+  }
+  .hero-photo img{
+    position:relative;
+    width:100%;height:auto;object-fit:contain;display:block;
+  }
+  @media (max-width:860px){
+    .hero-photo{
+      margin:0 -7vw 0 0;
+    }
+  }
+
+  /* ---------------- SECTIONS ---------------- */
+  main{max-width:1080px;margin:0 auto;padding:0 6vw;}
+  section{padding:80px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px;}
+  section:last-of-type{border-bottom:none;}
+
+  .kicker{
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin-bottom:10px;
+  }
+  h2{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(1.5rem,2.6vw,2rem);color:var(--navy);margin-bottom:6px;
+  }
+  .h-rule{width:52px;height:3px;background:var(--gold);margin:16px 0 34px;border:none;}
+  p{color:var(--muted);}
+  .lead{font-size:1.05rem;color:var(--ink);max-width:680px;}
+
+  /* Timeline (experience/education) */
+  .tl{border-left:2px solid var(--line);margin-left:4px;}
+  .tl-item{position:relative;padding:0 0 32px 30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-7px;top:5px;
+    width:12px;height:12px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--gold);
+  }
+  .tl-item .when{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--navy);text-transform:uppercase;}
+  .tl-item h3{font-size:1.12rem;color:var(--ink);margin-top:4px;font-weight:600;}
+  .tl-item .where{font-size:.9rem;color:var(--gold);font-weight:600;margin-bottom:8px;}
+
+  /* Project cards */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+  }
+  .pcard{
+    border:1px solid var(--line);border-radius:8px;padding:26px 24px;background:var(--bg-soft);
+    display:flex;flex-direction:column;
+  }
+
+  /* Fixed-ratio image carousel so all preview thumbnails are the same height */
+  .pshot{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:6px;
+    margin-bottom:16px;
+    border:1px solid var(--line);
+    background:#eef1f5;
+  }
+  .pshot .car-track{
+    display:flex;
+    height:100%;
+    transition:transform .35s ease;
+  }
+  .pshot .car-track img{
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#eef1f5;
+  }
+  .car-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;
+    background:rgba(20,23,28,.55);color:#fff;
+    border:none;font-size:.85rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s;
+  }
+  .car-btn:hover{background:rgba(20,23,28,.85);}
+  .car-btn.prev{left:10px;}
+  .car-btn.next{right:10px;}
+  .car-dots{
+    position:absolute;bottom:10px;left:0;right:0;
+    display:flex;justify-content:center;gap:6px;
+  }
+  .car-dots button{
+    width:7px;height:7px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.55);
+    cursor:pointer;padding:0;
+  }
+  .car-dots button.active{background:var(--gold);}
+  /* Hide controls automatically when there's only one image */
+  .pshot.single .car-btn,
+  .pshot.single .car-dots{display:none;}
+
+  .pbody{display:flex;flex-direction:column;flex:1;}
+  .pcard .ptag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .pcard h3{font-size:1.05rem;color:var(--navy);margin-bottom:10px;font-weight:600;}
+  .pcard p{font-size:.9rem;margin-bottom:12px;flex:1;}
+  .stackline{font-size:.8rem;color:var(--navy);font-weight:600;margin-top:auto;}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-col h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:700;}
+  .skill-col li{font-size:.92rem;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line);}
+
+  /* Contact */
+  .contact-box{
+    border:1px solid var(--line);border-radius:8px;padding:34px 30px;background:var(--bg-soft);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .contact-box a{font-weight:600;color:var(--navy);}
+
+  footer.page-footer{
+    padding:26px 6vw;font-size:.78rem;color:var(--muted);text-align:center;
+    background:var(--dark);color:#8b93a1;
+  }
+
+  /* ---------------- SCROLL REVEAL ---------------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  /* Stagger children slightly so groups (cards, timeline items) don't pop in all at once */
+  .reveal-group .reveal:nth-child(1){transition-delay:0s;}
+  .reveal-group .reveal:nth-child(2){transition-delay:.08s;}
+  .reveal-group .reveal:nth-child(3){transition-delay:.16s;}
+  .reveal-group .reveal:nth-child(4){transition-delay:.24s;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">MRS<span>.</span></div>
+  <button class="navtoggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+  <ul class="navlinks" id="navlist">
+    <li><a href="#about" data-target="about">Tentang</a></li>
+    <li><a href="#experience" data-target="experience">Pengalaman</a></li>
+    <li><a href="#projects" data-target="projects">Proyek</a></li>
+    <li><a href="#skills" data-target="skills">Keahlian</a></li>
+    <li><a href="#contact" data-target="contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hi">Hi, saya Raflie</div>
+    <h1>Saya seorang<br><span class="accent">Web Developer</span></h1>
+    <p>Mahasiswa Sistem Informasi di Universitas Pamulang yang fokus membangun aplikasi web dengan PHP/Laravel dan sedang memperdalam keamanan siber.</p>
+  </div>
+  <div class="hero-photo">
+    <img src="foto.png" alt="Foto Muhammad Raflie Supardi">
+  </div>
+</section>
+
+<main>
+
+  <section id="about">
+    <div class="kicker">Profil</div>
+    <h2>Tentang Saya</h2>
+    <hr class="h-rule">
+    <p class="lead reveal">
+      Lulusan SMK Multimedia dan saat ini menempuh studi Sistem Informasi di Universitas
+      Pamulang. Memiliki pengalaman di bidang administrasi, pengelolaan data, dan
+      pengembangan web dasar (HTML, CSS, PHP, MySQL). Terbiasa bekerja dalam tim, cepat
+      beradaptasi di lingkungan baru, dan senang mempelajari hal teknis yang baru —
+      termasuk keamanan aplikasi web.
+    </p>
+
+    <div class="tl reveal-group" style="margin-top:40px;">
+      <div class="tl-item reveal">
+        <div class="when">2023 — Sekarang</div>
+        <h3>Sistem Informasi</h3>
+        <div class="where">Universitas Pamulang</div>
+        <p>Analisis dan perancangan sistem informasi, pengembangan aplikasi berbasis web dan mobile, manajemen basis data, serta rekayasa perangkat lunak.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">2019 — 2022</div>
+        <h3>Multimedia</h3>
+        <div class="where">SMK Muhammadiyah</div>
+        <p>Dasar-dasar desain grafis, fotografi, videografi, animasi, dan pengolahan media digital.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker">Riwayat</div>
+    <h2>Pengalaman Kerja</h2>
+    <hr class="h-rule">
+    <div class="tl reveal-group">
+      <div class="tl-item reveal">
+        <div class="when">2024 — Sekarang</div>
+        <h3>Administrasi</h3>
+        <div class="where">CV Mandiri Sukses Abadi</div>
+        <p>Mengelola administrasi transaksi, inventaris, dan pengolahan data menggunakan Microsoft Excel. Menyusun laporan operasional serta menjaga akurasi data.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">2024</div>
+        <h3>Freelancer Administrasi</h3>
+        <div class="where">Cip Motor</div>
+        <p>Mendesain sistem kasir berbasis Microsoft Excel dan mengelola data penjualan harian, termasuk validasi data.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">2023</div>
+        <h3>Freelancer Warehouse</h3>
+        <div class="where">Si Cepat</div>
+        <p>Sortir, pengelompokan, dan pengecekan barang sesuai standar operasional untuk mendukung efisiensi distribusi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="kicker">Karya</div>
+    <h2>Proyek yang Saya Bangun</h2>
+    <hr class="h-rule">
+    <div class="projects-grid reveal-group">
+      <div class="pcard reveal">
+        <div class="pshot">
+          <div class="car-track">
+            <img src="project-inventory-1.png" alt="Dashboard admin sistem inventaris">
+            <img src="project-inventory-2.png" alt="Tabel data barang dengan DataTables">
+            <img src="project-inventory-3.png" alt="Form tambah/edit barang berbasis peran">
+          </div>
+          <button class="car-btn prev" aria-label="Gambar sebelumnya">&#10094;</button>
+          <button class="car-btn next" aria-label="Gambar selanjutnya">&#10095;</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="pbody">
+          <div class="ptag">Sistem Inventory MSA</div>
+          <h3>Inventory Management System</h3>
+          <p>Sistem inventaris berbasis peran (admin, kepala mekanik, mekanik) dengan tabel data dinamis.</p>
+          <div class="stackline">Laravel · Blade · Tailwind · jQuery · DataTables</div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <div class="pshot">
+          <div class="car-track">
+            <img src="project-kasir-1.png" alt="Tampilan nota sistem kasir Cip Motor">
+            <img src="project-kasir-2.png" alt="Input transaksi dan data barang">
+          </div>
+          <button class="car-btn prev" aria-label="Gambar sebelumnya">&#10094;</button>
+          <button class="car-btn next" aria-label="Gambar selanjutnya">&#10095;</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="pbody">
+          <div class="ptag">Sistem Kasir Cip Motor</div>
+          <h3>Sistem Kasir Berbasis Excel</h3>
+          <p>Sistem kasir untuk toko sparepart motor: input transaksi, data barang, dan cetak nota otomatis.</p>
+          <div class="stackline">Microsoft Excel · VBA Macro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">Kompetensi</div>
+    <h2>Keahlian</h2>
+    <hr class="h-rule">
+    <div class="skills-grid reveal-group">
+      <div class="skill-col reveal">
+        <h3>Professional</h3>
+        <ul>
+          <li>Microsoft Excel</li>
+          <li>Pemrograman Web</li>
+          <li>Entri &amp; Pengelolaan Data</li>
+          <li>Manajemen Inventaris</li>
+          <li>Analisis &amp; Perancangan Sistem</li>
+          <li>Adobe Photoshop/Illustrator</li>
+        </ul>
+      </div>
+      <div class="skill-col reveal">
+        <h3>Cybersecurity (Tahap Belajar)</h3>
+        <ul>
+          <li>TryHackMe (Jr. Pentester Path)</li>
+          <li>PortSwigger Web Security Academy</li>
+          <li>Burp Suite</li>
+          <li>SQL Injection Labs</li>
+        </ul>
+      </div>
+      <div class="skill-col reveal">
+        <h3>Personal</h3>
+        <ul>
+          <li>Kerja Sama Tim</li>
+          <li>Adaptif</li>
+          <li>Cepat Belajar</li>
+          <li>Teliti</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="kicker">Hubungi</div>
+    <h2>Mari Terhubung</h2>
+    <hr class="h-rule">
+    <div class="contact-box reveal">
+      <div>Terbuka untuk peluang kerja atau magang.</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <a href="mailto:muhammadrafliesupardi@gmail.com">muhammadrafliesupardi@gmail.com</a>
+        <a href="tel:+6285156102414">+62 851-5610-2414</a>
+        <a href="cv-muhammad-raflie-supardi.pdf" download>Download CV &#8595;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  Dibangun dengan HTML, CSS &amp; JavaScript — © <span id="year"></span> Muhammad Raflie Supardi.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Smooth-scroll active link highlighting
+  const links = Array.from(document.querySelectorAll('.navlinks a'));
+  const sections = links.map(l => document.getElementById(l.dataset.target));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(l => l.classList.toggle('active', l.dataset.target === entry.target.id));
+      }
+    });
+  }, {rootMargin: '-40% 0px -50% 0px'});
+  sections.forEach(s => s && observer.observe(s));
+
+  // Mobile hamburger menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navlist');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  // Close menu after tapping a link (mobile UX)
+  navList.addEventListener('click', (e) => {
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Project image carousels
+  document.querySelectorAll('.pshot').forEach(shot => {
+    const track = shot.querySelector('.car-track');
+    const imgs = Array.from(track.children);
+    const dotsWrap = shot.querySelector('.car-dots');
+    const prevBtn = shot.querySelector('.car-btn.prev');
+    const nextBtn = shot.querySelector('.car-btn.next');
+    let index = 0;
+
+    if(imgs.length <= 1){
+      shot.classList.add('single');
+      return; // no controls needed for a single image
+    }
+
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', `Gambar ${i + 1}`);
+      if(i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+
+    function goTo(i){
+      index = (i + imgs.length) % imgs.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dotsWrap.querySelectorAll('button').forEach((d, di) => d.classList.toggle('active', di === index));
+    }
+
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+  });
+
+  // Scroll-reveal animation for content blocks
+  const revealItems = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target); // animate once, don't repeat on scroll back up
+      }
+    });
+  }, {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+  revealItems.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
